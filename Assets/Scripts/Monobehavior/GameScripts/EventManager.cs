@@ -25,6 +25,9 @@ public class EventManager : MonoBehaviour
     public static event Action OpenLevelSelect;
     public static event Action CloseLevelSelect;
 
+    // Setting Events Functions
+    public static event Action<float> LookSensitivityChanged;
+
     // Game Events Functions
     public static void RaiseResetGame() => ResetGame?.Invoke();
     public static void RaisePlayerReachedEnd(string message) => PlayerIsAtEnd?.Invoke(message);
@@ -46,4 +49,7 @@ public class EventManager : MonoBehaviour
     public static void RaiseCloseSettings() => CloseSettings?.Invoke();
     public static void RaiseOpenLevelSelect() => OpenLevelSelect?.Invoke();
     public static void RaiseCloseLevelSelect() => CloseLevelSelect?.Invoke();
+
+    // Setting Events Functions
+    public static void RaiseLookSensitivityChanged(float value) => LookSensitivityChanged?.Invoke(value);
 }

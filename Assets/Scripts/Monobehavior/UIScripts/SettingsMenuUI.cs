@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.UI;
 
 public class SettingsMenuUI : MonoBehaviour
@@ -21,6 +22,14 @@ public class SettingsMenuUI : MonoBehaviour
     [SerializeField, Tooltip("Name for Saving Look Sensitivity")]
     private string lookSensitivitySave = "LookSensitivity";
 
+    [Space(10)]
+
+    [Header("Audio")]
+    [SerializeField, Tooltip("Audio Mixer that will have its volume adjusted when playing audio")]
+    private AudioMixer mixer;
+    [SerializeField, Tooltip("Must match the exposed parameter name in the mixer, and AudioManager's mixerMasterParam")]
+    private string mixerVolumeParam = "MasterVolume";
+
 
     // Awake is called when loading an instance of a script component. Mainly used for initializing and instantiating objects
     private void Awake()
@@ -30,12 +39,19 @@ public class SettingsMenuUI : MonoBehaviour
         backSettingsButton.onClick.AddListener(CloseSettings);
     }
 
+    private void Start()
+    {
+        // Apply the saved volume on scene load (Start, because SetFloat can be ignored in Awake)
+        ApplyVolume(PlayerPrefs.GetFloat(volumeSave, 1f));
+    }
+
 
     // Add events to be observed/performed when active
     private void OnEnable()
     {
-        volumeSlider.value = PlayerPrefs.GetInt(volumeSave, 0);
-        lookSensitivitySlider.value = PlayerPrefs.GetInt(lookSensitivitySave, 0);
+
+        volumeSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(volumeSave, 1f));
+        lookSensitivitySlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(lookSensitivitySave, 0.8f));
 
         EventManager.OpenSettings += OpenSettings;
     }
@@ -64,6 +80,7 @@ public class SettingsMenuUI : MonoBehaviour
     // Method closes settings panel when called
     private void SetVolume(float value)
     {
+        ApplyVolume(value);
         PlayerPrefs.SetFloat(volumeSave, value);
     }
 
@@ -71,5 +88,12 @@ public class SettingsMenuUI : MonoBehaviour
     private void SetLookSensitivity(float value)
     {
         PlayerPrefs.SetFloat(lookSensitivitySave, value);
+
+        EventManager.RaiseLookSensitivityChanged(value); // Raise event for look sensitivity changed
+    }
+
+    private void ApplyVolume(float volume)
+    {
+        mixer.SetFloat(mixerVolumeParam, Mathf.Log10(Mathf.Max(volume, 0.0001f)) * 20f); // Convert linear 0-1 scale to logarithmic decibels of -80db to 0db
     }
 }

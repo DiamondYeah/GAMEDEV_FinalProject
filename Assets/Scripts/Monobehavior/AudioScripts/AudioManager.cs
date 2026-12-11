@@ -55,16 +55,6 @@ public class AudioManager : MonoBehaviour
     [Tooltip("List of audio sources with their names as a reference when called when a certain event occurs")]
     private List<AudioPlayers> audioPlayers = new List<AudioPlayers>();
 
-    [Space(14)]
-
-    [Header("Volume")]
-    [SerializeField, Tooltip("Audio Mixer that will have its volume adjusted when playing audio")]
-    private AudioMixer mixer;
-    [SerializeField, Tooltip("Parameter to be adjusted in audio mixer")]
-    private string mixerMasterParam = "Volume";
-    [SerializeField, Tooltip("Volume setting type from the SettingsMenuUI that will adjust volume")]
-    private string volumeSaveKey = "Volume";
-
     // References for looking up clips and sources
     private Dictionary<PossibleAudios, AudioStats> clipLookupRef = new Dictionary<PossibleAudios, AudioStats>();
     private Dictionary<PossibleSources, AudioSource> sourceLookupRef = new Dictionary<PossibleSources, AudioSource>();
@@ -111,27 +101,16 @@ public class AudioManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        ApplySavedVolume();
         // Play background music at start
         PlayBackgroundAudio(PossibleAudios.BackgroundMusic);
+
+
     }
 
     // Update is called once per frame
     void Update()
     {
 
-    }
-
-    // Method applies the saved slider value to the volume mixer so that the mixer values is correct on scene load
-    private void ApplySavedVolume()
-    {
-        if(mixer == null)
-        {
-            return;
-        }
-
-        float value = PlayerPrefs.GetFloat(volumeSaveKey, 1f);
-        mixer.SetFloat(mixerMasterParam, Mathf.Log10(Mathf.Max(value, 0.0001f)) * 20f); // Convert linear 0-1 scale to logarithmic decibels of -80db to 0db
     }
 
     // Method specifically plays background music by using Play to overwrite previous audio rather than play concurrently

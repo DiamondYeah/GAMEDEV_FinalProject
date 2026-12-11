@@ -28,7 +28,7 @@ MonoBehaviour:
   groundLayerMask:
     serializedVersion: 2
     m_Bits: 128
-  jumpHeight: 30
+  jumpHeight: 35
   groundDetectionDistance: 1.1
   coyoteTimeDuration: 0.15
   hasLandedVelocityCheck: 0.03
@@ -38,7 +38,7 @@ MonoBehaviour:
   wallDetectionDistance: 1.2
   wallrunningSpeedMultiplier: 15
   wallrunningClimbSpeed: 6
-  walljumpUpForce: 5
+  walljumpUpForce: 7
   walljumpSideForce: 10
   reverseNormalForce: 100
   exitWallTime: 0.3

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
+using static Unity.VisualScripting.Member;
 
 public class EnemyController : MonoBehaviour, IDamagable
 {
@@ -27,9 +28,15 @@ public class EnemyController : MonoBehaviour, IDamagable
     private List<Collider> hitColliders = new List<Collider>();
     private Transform entityTransform;
 
+    // Reference for audio
+    private AudioSource source;
+
     // Awake is called when loading an instance of a script component. Mainly used for initializing and instantiating objects
     void Awake()
     {
+        // Get references
+        source = GetComponent<AudioSource>();
+
         // Create a copy of enemy stats that will be edited on runtime and be referenced against
         runtimeStats = Instantiate(enemyStats);
     }
@@ -83,6 +90,9 @@ public class EnemyController : MonoBehaviour, IDamagable
     public void TakeDamage(float damage)
     {
         runtimeStats.health = Mathf.Max(0f, runtimeStats.health - damage); // Avoid health going below 0
+
+        AudioManager.Instance.PlayAudioFromCustomSource(AudioManager.PossibleAudios.Hit, source);
+
         if (runtimeStats.health <= 0f)
         {
             Destroy(gameObject);

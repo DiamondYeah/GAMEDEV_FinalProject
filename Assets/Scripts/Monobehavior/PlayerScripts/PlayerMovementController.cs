@@ -205,6 +205,8 @@ public class PlayerMovementController : MonoBehaviour
 
             currentCoyoteTime = stats.coyoteTimeDuration; // Set coyote time to player stats to avoid player jumping again
             hasJumped = true;
+
+            AudioManager.Instance.PlayAudio(AudioManager.PossibleAudios.Jump, AudioManager.PossibleSources.Player);
         }
     }
 

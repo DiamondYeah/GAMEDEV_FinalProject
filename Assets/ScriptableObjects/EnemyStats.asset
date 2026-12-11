@@ -20,3 +20,11 @@ MonoBehaviour:
   hasUnlimitedDetection: 0
   detectionRadius: 12
   movementSpeed: 5
+  meleeMask:
+    serializedVersion: 2
+    m_Bits: 8
+  hitDistance: 1.5
+  shootMask:
+    serializedVersion: 2
+    m_Bits: 8
+  shootDistance: 8

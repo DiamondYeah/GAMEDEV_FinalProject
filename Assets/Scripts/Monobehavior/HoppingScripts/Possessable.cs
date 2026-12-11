@@ -14,7 +14,7 @@ public class Possessable : MonoBehaviour, IHoppable
     [SerializeField, Tooltip("UI Indicating Enemy is possessable")]
     private TextMeshProUGUI possessableText;
     [SerializeField, Tooltip("Reference for Gun Look script for held gun")]
-    private GunLook gunLookScript;
+    private WeaponLook weaponLookScript;
 
     // Refernces
     private Rigidbody rb;
@@ -61,9 +61,9 @@ public class Possessable : MonoBehaviour, IHoppable
             possessedShootScript.enabled = false;
         }
 
-        if (gunLookScript != null)
+        if (weaponLookScript != null)
         {
-            gunLookScript.enabled = false;
+            weaponLookScript.enabled = false;
         }
     }
 
@@ -80,9 +80,9 @@ public class Possessable : MonoBehaviour, IHoppable
     }
 
     // Getter for PossessedShoot
-    public GunLook GetGunLook()
+    public WeaponLook GetGunLook()
     {
-        return gunLookScript;
+        return weaponLookScript;
     }
 
     // Update is called once per frame
@@ -98,13 +98,14 @@ public class Possessable : MonoBehaviour, IHoppable
         movementScript.enabled = false;
         agent.enabled = false;
 
-        if (shootScript != null)
+        // Disable shoot script if given
+        if(shootScript != null)
         {
             shootScript.enabled = false;
         }
 
-
-        if (possessedMovementScript != null)
+        // Enable possessing scripts
+        if(possessedMovementScript != null)
         {
             possessedMovementScript.enabled = true;
         }
@@ -114,9 +115,9 @@ public class Possessable : MonoBehaviour, IHoppable
             possessedShootScript.enabled = true;
         }
 
-        if(gunLookScript != null)
+        if(weaponLookScript != null)
         {
-            gunLookScript.enabled = true;
+            weaponLookScript.enabled = true;
         }
     }
 
@@ -127,13 +128,14 @@ public class Possessable : MonoBehaviour, IHoppable
         agent.enabled = true;
         movementScript.enabled = true;
 
-        if (shootScript != null)
-        {
+        // Enable shoot script if given
+        if(shootScript != null)
+        { 
             shootScript.enabled = true;
         }
 
-
-        if (possessedMovementScript != null)
+        // Disable possessing scripts
+        if(possessedMovementScript != null)
         {
             possessedMovementScript.enabled = false;
         }
@@ -143,9 +145,9 @@ public class Possessable : MonoBehaviour, IHoppable
             possessedShootScript.enabled = false;
         }
 
-        if (gunLookScript != null)
+        if(weaponLookScript != null)
         {
-            gunLookScript.enabled = false;
+            weaponLookScript.enabled = false;
         }
     }
 }

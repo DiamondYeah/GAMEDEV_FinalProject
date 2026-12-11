@@ -1,23 +1,26 @@
-using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
-using static HoppingController;
 
 public class EnemyShoot : MonoBehaviour
 {
-    [SerializeField]
-    private LayerMask shootMask;
-    [SerializeField]
-    private float shootDistance;
+
     [SerializeField]
     private Transform rayPos;
     [SerializeField]
     private GunShoot gunScript;
 
+    private EnemyController cotroller;
+    private EnemyStats stats;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    // Awake is called when loading an instance of a script component. Mainly used for initializing and instantiating objects
+    private void Awake()
     {
-        
+        cotroller = GetComponent<EnemyController>();
+    }
+
+    private void Start()
+    {
+        stats = cotroller.runtimeStats;
     }
 
     // Update is called once per frame
@@ -28,8 +31,8 @@ public class EnemyShoot : MonoBehaviour
             return;
         }
 
-        Debug.DrawRay(rayPos.position, transform.forward * shootDistance, Color.red);
-        if (Physics.Raycast(rayPos.position, transform.forward, out RaycastHit hit, shootDistance, shootMask)){
+        Debug.DrawRay(rayPos.position, transform.forward * stats.shootDistance, Color.red);
+        if (Physics.Raycast(rayPos.position, transform.forward, out RaycastHit hit, stats.shootDistance, stats.shootMask)){
             gunScript.Fire(hit.point);
         }
 

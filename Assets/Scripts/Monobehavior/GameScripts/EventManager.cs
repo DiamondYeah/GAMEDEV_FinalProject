@@ -6,6 +6,10 @@ public class EventManager : MonoBehaviour
     // Game Events
     public static event Action ResetGame;
 
+    // Hopping Events
+    public static event Action StartPossession;
+    public static event Action EndPossession;
+
     // Player Events
     public static event Action<float, float> UpdateHealth;
     public static event Action<float, float> UpdateStamina;
@@ -13,9 +17,11 @@ public class EventManager : MonoBehaviour
     public static event Action<float> DamagePlayer;
     public static event Action<string> LostAllHealth;
 
-    // Hopping Events
-    public static event Action StartPossession;
-    public static event Action EndPossession;
+    // UI Events
+    public static event Action OpenSettings;
+    public static event Action CloseSettings;
+    public static event Action OpenLevelSelect;
+    public static event Action CloseLevelSelect;
 
     // Game Events Functions
     public static void RaiseResetGame() => ResetGame?.Invoke();
@@ -30,4 +36,10 @@ public class EventManager : MonoBehaviour
     public static void RaiseUpdateControlTime(float controlTimeRemaining, float maxControlTime) => UpdateControlTime?.Invoke(controlTimeRemaining, maxControlTime);
     public static void RaiseLostAllHealth(string message) => LostAllHealth?.Invoke(message);
     public static void RaiseDamagePlayer(float damage) => DamagePlayer?.Invoke(damage);
+
+    // UI Events Functions
+    public static void RaiseOpenSettings() => OpenSettings?.Invoke();
+    public static void RaiseCloseSettings() => CloseSettings?.Invoke();
+    public static void RaiseOpenLevelSelect() => OpenLevelSelect?.Invoke();
+    public static void RaiseCloseLevelSelect() => CloseLevelSelect?.Invoke();
 }

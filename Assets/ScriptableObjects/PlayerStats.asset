@@ -15,7 +15,7 @@ MonoBehaviour:
   health: 100
   isVulnerable: 0
   allowGravity: 1
-  gravityCounterForce: 1
+  gravityCounterForce: 1.4
   baseSpeedMultipler: 8
   maxVelocity: 20
   sprintSpeedMultiplier: 12
@@ -36,7 +36,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   wallDetectionDistance: 1.2
-  wallrunningSpeedMultiplier: 10
+  wallrunningSpeedMultiplier: 15
   wallrunningClimbSpeed: 6
   walljumpUpForce: 5
   walljumpSideForce: 10

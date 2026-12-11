@@ -33,6 +33,12 @@ public class CameraController : MonoBehaviour
     // Type of Update that is called after Update(), used for camera movement
     private void LateUpdate()
     {
+        // Return prematurely if game is paused
+        if (PauseMenuUI.isPaused)
+        {
+            return;
+        }
+
         transform.position = transformFocus.position + offset; // Set the transform position to the player's position plus the offset
         transform.localRotation = Quaternion.Euler(playerLook.pitch, playerLook.yaw, effectsScript.getCurrentTilt()); // Set camera's rotation based on Player Look pitch and yaw
         cam.fieldOfView = effectsScript.getCurrentFOV();

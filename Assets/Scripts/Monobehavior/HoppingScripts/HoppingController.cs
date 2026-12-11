@@ -241,6 +241,7 @@ public class HoppingController : MonoBehaviour, IHoppable
         currentState = HopStates.Controlling;
 
         EventManager.RaiseStartPossession(); // Raise event for start possession
+        AudioManager.Instance.PlayAudio(AudioManager.PossibleAudios.Possess, AudioManager.PossibleSources.Player);
     }
 
     private void ReturnToPlayer()
@@ -261,5 +262,6 @@ public class HoppingController : MonoBehaviour, IHoppable
         // Raise events for stopping possession
         EventManager.RaiseUpdateControlTime(controlTimeRemaining, stats.controlTimeDuration);
         EventManager.RaiseEndPossession();
+        AudioManager.Instance.PlayAudio(AudioManager.PossibleAudios.Unpossess, AudioManager.PossibleSources.Player);
     }
 }

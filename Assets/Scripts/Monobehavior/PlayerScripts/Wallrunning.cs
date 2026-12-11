@@ -202,6 +202,8 @@ public class Wallrunning : MonoBehaviour
         // Reset y linear velocity then add force for wall jumping
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
         rb.AddForce(jumpForce, ForceMode.VelocityChange);
+
+        AudioManager.Instance.PlayAudio(AudioManager.PossibleAudios.Jump, AudioManager.PossibleSources.Player);
     }
 
     // Called by InputAction when input is performed. Gets the values of the input for wallrunning up if player is currently wallrunning and not going down

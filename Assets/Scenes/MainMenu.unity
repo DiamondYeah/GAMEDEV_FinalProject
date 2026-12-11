@@ -6422,6 +6422,8 @@ MonoBehaviour:
   backSettingsButton: {fileID: 992260438}
   volumeSave: Volume
   lookSensitivitySave: LookSensitivity
+  mixer: {fileID: 24100000, guid: a96f461598dc7ac47bdcc3ebb3e0a62b, type: 2}
+  mixerVolumeParam: MasterVolume
 --- !u!114 &1405183536
 MonoBehaviour:
   m_ObjectHideFlags: 0

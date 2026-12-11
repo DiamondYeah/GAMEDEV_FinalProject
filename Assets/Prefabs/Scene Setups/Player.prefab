@@ -334,7 +334,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 10d83edf61396664fbe4a4111751145c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -639,6 +639,7 @@ MonoBehaviour:
   cam: {fileID: 0}
   possessableText: {fileID: 6647510957693676059}
   gunHoldTransform: {fileID: 0}
+  meleeHoldTransform: {fileID: 0}
   hoppingHighlightMaterial: {fileID: 2100000, guid: 8cd9d6717d1202249b157a5885cac299, type: 2}
   hoppingRadius: 12
 --- !u!114 &6086830606493461414

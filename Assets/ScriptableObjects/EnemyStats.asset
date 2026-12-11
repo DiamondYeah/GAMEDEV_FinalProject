@@ -22,8 +22,8 @@ MonoBehaviour:
   movementSpeed: 5
   meleeMask:
     serializedVersion: 2
-    m_Bits: 8
-  hitDistance: 1.5
+    m_Bits: 72
+  meleeDistance: 3
   shootMask:
     serializedVersion: 2
     m_Bits: 8

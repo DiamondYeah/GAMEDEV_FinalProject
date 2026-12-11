@@ -10,6 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 849389898849359945}
   - component: {fileID: 5032965654318727214}
+  - component: {fileID: 8813880711198094575}
+  - component: {fileID: 4564782981919959356}
+  - component: {fileID: 3778139388500918749}
   m_Layer: 0
   m_Name: UI Manager
   m_TagString: Untagged
@@ -47,6 +50,61 @@ MonoBehaviour:
   playerHealthBar: {fileID: 0}
   playerStaminaBar: {fileID: 0}
   hoppingTimerBar: {fileID: 0}
+--- !u!114 &8813880711198094575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1662335220343108295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 877de30834b413245b2ee709aa50ef0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseMenuUI
+  pausePanel: {fileID: 0}
+  endScreen: {fileID: 0}
+  settingsScript: {fileID: 3778139388500918749}
+  script: {fileID: 0}
+  resumeButton: {fileID: 0}
+  settingsButton: {fileID: 0}
+  restartButton: {fileID: 0}
+  mainmenuButton: {fileID: 0}
+  menuSceneName: MainMenu
+  input: {fileID: 0}
+--- !u!114 &4564782981919959356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1662335220343108295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2235a45286557454595a4d757a2c14cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EndScreenUI
+  EndScreenPanel: {fileID: 0}
+  EndScreenMessage: {fileID: 0}
+  menuSceneName: MainMenu
+--- !u!114 &3778139388500918749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1662335220343108295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b15d59938146b89479c05509f1efd844, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SettingsMenuUI
+  settingsPanel: {fileID: 0}
+  volumeSlider: {fileID: 0}
+  lookSensitivitySlider: {fileID: 0}
+  backSettingsButton: {fileID: 0}
+  volumeSave: Volume
+  lookSensitivitySave: LookSensitivity
 --- !u!1 &3719250822782556776
 GameObject:
   m_ObjectHideFlags: 0
@@ -91,6 +149,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af21fefdbae41b64eb498c8be6716c6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  audioClips:
+  - audios: 0
+    audioStats: {fileID: 11400000, guid: 685772c3ab98eeb4188bf64479c5f78e, type: 2}
+  - audios: 1
+    audioStats: {fileID: 11400000, guid: 926cd1c463ba8d541b18ed8db4a4be84, type: 2}
+  - audios: 2
+    audioStats: {fileID: 11400000, guid: 85c543359e3851e44831f3b275b1c7b3, type: 2}
+  - audios: 3
+    audioStats: {fileID: 11400000, guid: ee87c706eb8557147b6f31f357120257, type: 2}
+  - audios: 4
+    audioStats: {fileID: 11400000, guid: c4b3a4b1ffaae3e42ae83ce66eaf359e, type: 2}
+  - audios: 5
+    audioStats: {fileID: 11400000, guid: 45338261ae2b4c14b96206ac89a29e83, type: 2}
+  - audios: 6
+    audioStats: {fileID: 11400000, guid: ba4cb28f0b717264aa5bb3cbe609e988, type: 2}
+  - audios: 7
+    audioStats: {fileID: 11400000, guid: 85f450cc45b7e0946be1bf4d71db89bd, type: 2}
+  - audios: 8
+    audioStats: {fileID: 11400000, guid: 0a8ea33b998c9b94b8fdd4b4869f0aca, type: 2}
+  audioPlayers:
+  - sources: 3
+    source: {fileID: 0}
+  - sources: 0
+    source: {fileID: 0}
+  mixer: {fileID: 0}
+  mixerMasterParam: Volume
+  volumeSaveKey: Volume
 --- !u!1 &3819560228741697247
 GameObject:
   m_ObjectHideFlags: 0

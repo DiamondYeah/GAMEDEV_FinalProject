@@ -26,6 +26,8 @@ public class HoppingController : MonoBehaviour, IHoppable
     private TextMeshProUGUI possessableText;
     [SerializeField, Tooltip("Gun position when possessing an entity with a gun")]
     private Transform gunHoldTransform;
+    [SerializeField, Tooltip("Melee position when possessing an entity with a melee weapon")]
+    private Transform meleeHoldTransform;
 
     [Space(10)]
 
@@ -178,8 +180,13 @@ public class HoppingController : MonoBehaviour, IHoppable
     // Method removes highlights from hoppable entity when disabled
     private void ClearHighlight()
     {
+        if(aimedTarget == null || highlightedRenderer == null)
+        {
+            return;
+        }
+
         // Remove highlighted material from target and hide hopping text from target in scene
-        if (aimedTarget != null)
+        if (aimedTarget != null && highlightedRenderer.sharedMaterials != null)
         {
             highlightedRenderer.sharedMaterials = defaultMaterials;
             aimedTarget.SetPromptVisible(false);
@@ -227,11 +234,21 @@ public class HoppingController : MonoBehaviour, IHoppable
         if(shootScript != null)
         {
             shootScript.SetupInput(input);
-            possessable.GetGunLook().SetGunHoldTransform(gunHoldTransform);
+            possessable.GetWeaponLook().SetGunHoldTransform(gunHoldTransform);
         }
 
+        // If not null, setup possession for targets with guns
+        PossessableMelee meleeScript = possessable.GetPossessedMelee();
+        if (meleeScript != null)
+        {
+            meleeScript.SetupInput(input);
+            possessable.GetWeaponLook().SetGunHoldTransform(meleeHoldTransform);
+        }
+
+        
+
         // If possessing a target from a current host, end possesssion for current host before transferring to new one
-        if(currentHost != null)
+        if (currentHost != null)
         {
             currentHost.EndPossession();
         }

@@ -34,7 +34,7 @@ public class CameraController : MonoBehaviour
     private void LateUpdate()
     {
         // Return prematurely if game is paused
-        if (PauseMenuUI.isPaused)
+        if (PauseMenuUI.isPaused || EndScreenUI.isPaused)
         {
             return;
         }

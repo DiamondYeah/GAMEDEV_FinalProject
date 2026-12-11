@@ -54,9 +54,13 @@ public class PossessableMelee : MonoBehaviour
             return;
         }
 
-        if (Physics.Raycast(rayPos.position, transform.forward, out RaycastHit hit, stats.meleeDistance, stats.meleeMask))
+        if (Physics.Raycast(cam.transform.position, cam.transform.forward, out RaycastHit hit, stats.meleeDistance, stats.meleeMask))
         {
             meleeScript.AttackTarget(hit.collider);
+        }
+        else
+        {
+            meleeScript.AttackTarget(null);
         }
     }
 }

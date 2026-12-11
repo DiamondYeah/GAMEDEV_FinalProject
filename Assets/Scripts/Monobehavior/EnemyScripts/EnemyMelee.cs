@@ -36,6 +36,5 @@ public class EnemyMelee : MonoBehaviour
         {
             meleeScript.AttackTarget(hit.collider);
         }
-
     }
 }

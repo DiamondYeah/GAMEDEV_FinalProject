@@ -5,6 +5,8 @@ public class EventManager : MonoBehaviour
 {
     // Game Events
     public static event Action ResetGame;
+    public static event Action<string> PlayerIsAtEnd;
+    public static event Action<string> PlayerLostAllHealth;
 
     // Hopping Events
     public static event Action StartPossession;
@@ -25,6 +27,8 @@ public class EventManager : MonoBehaviour
 
     // Game Events Functions
     public static void RaiseResetGame() => ResetGame?.Invoke();
+    public static void RaisePlayerReachedEnd(string message) => PlayerIsAtEnd?.Invoke(message);
+    public static void RaisePlayerLostAllHealth(string message) => PlayerLostAllHealth?.Invoke(message);
 
     // Hopping Events Functions
     public static void RaiseStartPossession() => StartPossession.Invoke();

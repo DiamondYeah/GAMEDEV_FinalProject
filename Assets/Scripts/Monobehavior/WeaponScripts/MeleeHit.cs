@@ -36,7 +36,7 @@ public class MeleeHit : MonoBehaviour
     }
 
     // Method attacks target if they have IDamagable with meleeDamage from Melee Stats
-    public void AttackTarget(Collider target)
+    public void AttackTarget(Collider target = null)
     {
         // Return prematurely if timer is not yet finished
         if (attackTimer > 0f)
@@ -48,7 +48,7 @@ public class MeleeHit : MonoBehaviour
         anim.SetBool("IsAttacking", true);
 
         // Get IDamagable from target if possible and call function that makes target take damage
-        if (target.TryGetComponent<IDamagable>(out IDamagable foundDamagable))
+        if(target != null && target.TryGetComponent<IDamagable>(out IDamagable foundDamagable))
         {
             foundDamagable.TakeDamage(stats.meleeDamage);
         }

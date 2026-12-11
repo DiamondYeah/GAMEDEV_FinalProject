@@ -75,6 +75,7 @@ public class PlayerController : MonoBehaviour, IDamagable
 
         if (runtimeStats.health <= 0f)
         {
+            EventManager.RaisePlayerLostAllHealth("Game Over!");
             Destroy(gameObject);
         }
 

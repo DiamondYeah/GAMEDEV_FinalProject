@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.AI.MCP.Editor.Tools;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -21,8 +22,10 @@ public class Possessable : MonoBehaviour, IHoppable
     private NavMeshAgent agent;
     private EnemyMovement movementScript;
     private EnemyShoot shootScript;
+    private EnemyMelee meleeScript;
     private PossessedMovement possessedMovementScript;
     private PossessedShoot possessedShootScript;
+    private PossessableMelee possessedMeleeScript;
     private Renderer render;
 
     public Renderer HighlightRenderer => render; // Return render when HighlightRenderer is called
@@ -40,10 +43,19 @@ public class Possessable : MonoBehaviour, IHoppable
         rb = GetComponent<Rigidbody>();
         agent = GetComponent<NavMeshAgent>();
         movementScript = GetComponent<EnemyMovement>();
-        shootScript = GetComponent<EnemyShoot>();
         possessedMovementScript = GetComponent<PossessedMovement>();
-        possessedShootScript = GetComponent<PossessedShoot>();
         render = GetComponent<Renderer>();
+
+        if(GetComponent<PossessedShoot>() != null)
+        {
+            shootScript = GetComponent<EnemyShoot>();
+            possessedShootScript = GetComponent<PossessedShoot>();
+        }
+        else if(GetComponent<PossessableMelee>() != null)
+        {
+            meleeScript = GetComponent<EnemyMelee>();
+            possessedMeleeScript = GetComponent<PossessableMelee>();
+        }
 
 
         // Disable components
@@ -59,6 +71,11 @@ public class Possessable : MonoBehaviour, IHoppable
         if (possessedShootScript != null)
         {
             possessedShootScript.enabled = false;
+        }
+
+        if (possessedMeleeScript != null)
+        {
+            possessedMeleeScript.enabled = false;
         }
 
         if (weaponLookScript != null)
@@ -79,8 +96,14 @@ public class Possessable : MonoBehaviour, IHoppable
         return possessedShootScript;
     }
 
-    // Getter for PossessedShoot
-    public WeaponLook GetGunLook()
+    // Getter for PossessedMelee
+    public PossessableMelee GetPossessedMelee()
+    {
+        return possessedMeleeScript;
+    }
+
+    // Getter for WeaponLook
+    public WeaponLook GetWeaponLook()
     {
         return weaponLookScript;
     }
@@ -104,8 +127,14 @@ public class Possessable : MonoBehaviour, IHoppable
             shootScript.enabled = false;
         }
 
+        // Disable melee script if given
+        if (meleeScript != null)
+        {
+            meleeScript.enabled = false;
+        }
+
         // Enable possessing scripts
-        if(possessedMovementScript != null)
+        if (possessedMovementScript != null)
         {
             possessedMovementScript.enabled = true;
         }
@@ -115,7 +144,12 @@ public class Possessable : MonoBehaviour, IHoppable
             possessedShootScript.enabled = true;
         }
 
-        if(weaponLookScript != null)
+        if (possessedMeleeScript != null)
+        {
+            possessedMeleeScript.enabled = true;
+        }
+
+        if (weaponLookScript != null)
         {
             weaponLookScript.enabled = true;
         }
@@ -134,8 +168,14 @@ public class Possessable : MonoBehaviour, IHoppable
             shootScript.enabled = true;
         }
 
+        // Disable melee script if given
+        if (meleeScript != null)
+        {
+            meleeScript.enabled = true;
+        }
+
         // Disable possessing scripts
-        if(possessedMovementScript != null)
+        if (possessedMovementScript != null)
         {
             possessedMovementScript.enabled = false;
         }
@@ -145,7 +185,12 @@ public class Possessable : MonoBehaviour, IHoppable
             possessedShootScript.enabled = false;
         }
 
-        if(weaponLookScript != null)
+        if (possessedMeleeScript != null)
+        {
+            possessedMeleeScript.enabled = false;
+        }
+
+        if (weaponLookScript != null)
         {
             weaponLookScript.enabled = false;
         }
